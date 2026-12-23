@@ -266,6 +266,15 @@ index 74bde4f..ad6c295 100644
      }
  
      for (const std::string& option : options)
+@@ -270,7 +272,7 @@
+         bool first = true;
+         for (const auto& [key, value] : _docUriParams)
+         {
+-            docUri += first ? '?' : '&';
++            docUri += (first && docUri.find('?') == std::string::npos) ? '?' : '&';
+             docUri += key;
+             docUri += '=';
+             docUri += Uri::encode(value);
 @@ -345,6 +347,10 @@ Poco::URI RequestDetails::sanitizeURI(const std::string& uri)
      uriPublic.setQueryParameters(queryParams);
  
