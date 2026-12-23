@@ -81,7 +81,13 @@ systemctl daemon-reload
 # 3. write the service-router config in order to define the docs-editor routing
 #    It works only if the Subsets ids are applied to each instance.
 consul reload
-consul config write /etc/carbonio/docs-editor/service-discover/service-resolver.json
+# Consul refuses a resolver without the subset that the current router still
+# uses, i.e. when this node has got a new service_id: drop that router first.
+if ! consul config write /etc/carbonio/docs-editor/service-discover/service-resolver.json; then
+  echo "The current service-router uses an old service_id, replacing it"
+  consul config delete -kind service-router -name carbonio-docs-editor
+  consul config write /etc/carbonio/docs-editor/service-discover/service-resolver.json
+fi
 consul config write /etc/carbonio/docs-editor/service-discover/service-router.json
 
 
