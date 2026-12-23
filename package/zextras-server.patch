@@ -196,3 +196,18 @@ diff --git a/wsd/AdminModel.cpp b/wsd/AdminModel.cpp
                 "pid=\"" << pid << "\"} 1\n";
  
          std::string suffix = "{pid=\"" + pid + "\"} ";
+diff --git a/wsd/ClientRequestDispatcher.cpp b/wsd/ClientRequestDispatcher.cpp
+--- a/wsd/ClientRequestDispatcher.cpp
++++ b/wsd/ClientRequestDispatcher.cpp
+@@ -1285,8 +1285,10 @@ ClientRequestDispatcher::MessageResult ClientRequestDispatcher::handleMessage(Poco::Net::HTTPRequest& request,
+             try
+             {
+                 /* WARNING: security point, we may skip authentication */
++                // Requests from the mesh carry X-Forwarded-Client-Cert and must authenticate
+                 bool skipAuthentication = ConfigUtil::getConfigValue<bool>(
+-                    "security.enable_metrics_unauthenticated", false);
++                    "security.enable_metrics_unauthenticated", false) &&
++                    !request.has("X-Forwarded-Client-Cert");
+                 if (!skipAuthentication)
+                     if (!FileServerRequestHandler::isAdminLoggedIn(request, *response))
+                         throw Poco::Net::NotAuthenticatedException("Invalid admin login");

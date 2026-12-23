@@ -24,6 +24,18 @@
           }
         },
         {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*/cool/+0x.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i)^/services/docs/editor/+cool/*$"
+          }
+        },
+        {
           "Action": "allow",
           "HTTP": {
             "PathPrefix": "/"
