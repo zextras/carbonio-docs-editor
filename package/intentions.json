@@ -8,7 +8,12 @@
         {
           "Action": "deny",
           "HTTP": {
-            "PathRegex": "(?i).*getmetrics.*"
+            "Header": [
+              {
+                "Name": ":path",
+                "Regex": "(?i).*getmetrics.*"
+              }
+            ]
           }
         },
         {
@@ -26,7 +31,12 @@
         {
           "Action": "deny",
           "HTTP": {
-            "PathRegex": "(?i).*/cool/+0x.*"
+            "Header": [
+              {
+                "Name": ":path",
+                "Regex": "(?i).*cool/+0x.*"
+              }
+            ]
           }
         },
         {
