@@ -4,7 +4,32 @@
   "Sources": [
     {
       "Name": "carbonio-proxy",
-      "Action": "allow"
+      "Permissions": [
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*getmetrics.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*/browser/.*admin.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*adminws.*"
+          }
+        },
+        {
+          "Action": "allow",
+          "HTTP": {
+            "PathPrefix": "/"
+          }
+        }
+      ]
     },
     {
       "Name": "carbonio-preview",

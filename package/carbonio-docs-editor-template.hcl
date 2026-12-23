@@ -10,11 +10,23 @@ services {
   }
   meta {
     $METADATA_KEY = "$METADATA_VALUE"
+    prom_port = "21514"
   }
+  tags = ["prometheus-exporter"]
   connect {
     sidecar_service {
       proxy {
         local_service_address = "127.0.0.1"
+        expose {
+          paths = [
+            {
+              path            = "/services/docs/editor/cool/getMetrics"
+              local_path_port = 10000
+              listener_port   = 21514
+              protocol        = "http"
+            }
+          ]
+        }
         upstreams = [
           {
             destination_name = "carbonio-docs-connector"
