@@ -8,12 +8,7 @@
         {
           "Action": "deny",
           "HTTP": {
-            "Header": [
-              {
-                "Name": ":path",
-                "Regex": "(?i).*getmetrics.*"
-              }
-            ]
+            "PathRegex": "(?i).*getmetrics.*"
           }
         },
         {
@@ -42,7 +37,7 @@
         {
           "Action": "deny",
           "HTTP": {
-            "PathRegex": "(?i)^/services/docs/editor/+cool/*$"
+            "PathRegex": "(?i)^/services/docs/editor/*cool/*$"
           }
         },
         {
