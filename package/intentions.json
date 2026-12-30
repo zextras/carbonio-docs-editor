@@ -4,7 +4,49 @@
   "Sources": [
     {
       "Name": "carbonio-proxy",
-      "Action": "allow"
+      "Permissions": [
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*getmetrics.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*/browser/.*admin.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i).*adminws.*"
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "Header": [
+              {
+                "Name": ":path",
+                "Regex": "(?i).*cool/+0x.*"
+              }
+            ]
+          }
+        },
+        {
+          "Action": "deny",
+          "HTTP": {
+            "PathRegex": "(?i)^/services/docs/editor/*cool/*$"
+          }
+        },
+        {
+          "Action": "allow",
+          "HTTP": {
+            "PathPrefix": "/"
+          }
+        }
+      ]
     },
     {
       "Name": "carbonio-preview",

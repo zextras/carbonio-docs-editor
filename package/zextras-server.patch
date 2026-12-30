@@ -181,3 +181,18 @@ index bbe826b..b3493e3 100644
  
      const std::string& sessionId = clientSession->getOrCreateProxyAccess();
      LOG_TRC("proxy: Returning sessionId " << sessionId);
+diff --git a/wsd/AdminModel.cpp b/wsd/AdminModel.cpp
+--- a/wsd/AdminModel.cpp
++++ b/wsd/AdminModel.cpp
+@@ -1333,11 +1333,8 @@ void AdminModel::getMetrics(std::ostream& oss) const
+         const AdminDocument &doc = it.second;
+         std::string pid = std::to_string(doc.getPid());
+ 
+-        std::string encodedFilename;
+-        Poco::URI::encode(doc.getFilename(), " ", encodedFilename);
+         oss << "doc_info{host=\"" << doc.getHostName() << "\","
+                "key=\"" << doc.getDocKey() << "\","
+-               "filename=\"" << encodedFilename << "\","
+                "pid=\"" << pid << "\"} 1\n";
+ 
+         std::string suffix = "{pid=\"" + pid + "\"} ";

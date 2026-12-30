@@ -60,6 +60,7 @@ consul config write /etc/carbonio/docs-editor/service-discover/service-protocol.
 
 # Allow other services to contact this service
 consul config write /etc/carbonio/docs-editor/service-discover/intentions.json
+INTENTIONS_OK="$?"
 
 service-discover service-token ensure --service carbonio-docs-editor --policy "${POLICY_NAME}" \
   --token-file /etc/carbonio/docs-editor/service-discover/token --owner carbonio-docs-editor
@@ -71,6 +72,14 @@ cat >/etc/systemd/system/carbonio-docs-editor.service.d/override.conf <<EOF
 [Service]
 Environment="CONSUL_HTTP_TOKEN=$(cat /etc/carbonio/docs-editor/service-discover/token)"
 EOF
+# getMetrics must never be unauthenticated before the intentions that deny it through the proxy are written
+if [[ "${INTENTIONS_OK}" == "0" ]]; then
+  cat >>/etc/systemd/system/carbonio-docs-editor.service.d/override.conf <<EOF
+Environment="COOLWSD_METRICS_ARGS=--o:security.enable_metrics_unauthenticated=true"
+EOF
+else
+  echo "Writing the service intentions failed: coolwsd metrics stay authenticated"
+fi
 chmod 0600 /etc/systemd/system/carbonio-docs-editor.service.d/override.conf
 systemctl daemon-reload
 
